@@ -80,6 +80,19 @@ with_timeout() {
     fi
 }
 
+# Keep interactive commands (like sudo password prompts) in the terminal's
+# foreground process group so tcsetattr does not trigger SIGTTOU (unmasked input + hang).
+with_foreground_timeout() {
+    local secs="$1"; shift
+    if command -v timeout >/dev/null 2>&1 && timeout --foreground 1 true 2>/dev/null; then
+        timeout --foreground "$secs" "$@"
+    elif command -v gtimeout >/dev/null 2>&1 && gtimeout --foreground 1 true 2>/dev/null; then
+        gtimeout --foreground "$secs" "$@"
+    else
+        perl -e '$s = shift @ARGV; alarm $s; exec { $ARGV[0] } @ARGV or die "exec $ARGV[0]: $!\n"' "$secs" "$@"
+    fi
+}
+
 explain_timeout() {
     # 124: timeout/gtimeout, 142: SIGALRM from the perl fallback.
     local rc="$1" what="$2" secs="$3"
@@ -247,7 +260,7 @@ choose_install_privileges() {
         SUDO="sudo"
     elif [ -t 0 ]; then
         say "Enter your administrator password (asked once)"
-        if with_timeout "$SUDO_TIMEOUT" sudo -v; then
+        if with_foreground_timeout "$SUDO_TIMEOUT" sudo -v; then
             SUDO="sudo"
         else
             die "No administrator rights, so $INSTALLED_APP was not replaced. The new build is in build/AudioCap.app (or run ./start.sh --no-install)."
@@ -336,8 +349,8 @@ run_as_admin() {
         with_timeout 300 sudo /bin/sh -c "$1"
     elif [ -t 0 ]; then
         say "Enter your administrator password (asked once)"
-        with_timeout "$SUDO_TIMEOUT" sudo -v || return 1
-        with_timeout 300 sudo /bin/sh -c "$1"
+        with_foreground_timeout "$SUDO_TIMEOUT" sudo -v || return 1
+        with_foreground_timeout 300 sudo /bin/sh -c "$1"
     else
         warn "Administrator rights are needed and there is no terminal to ask for a password."
         return 1

@@ -55,6 +55,13 @@ Las compilaciones con firma ad hoc (lo que hace `./start.sh` si no hay Team ID) 
 
 Un tap de proceso graba a la frecuencia a la que suena la app de origen, y esa la fija tu dispositivo de salida. Los auriculares Bluetooth y la mayoría de pantallas van a 48 kHz, así que una pista de 96 kHz llega ya remuestreada. Lo explica el apartado "Calidad de grabación" del [README](../README.es.md#calidad-de-grabación).
 
+## "Data Source Item 0" en el menú de Sonido
+
+Después de instalar el controlador Hi-Res, en el menú de Sonido de macOS o en Ajustes del Sistema → Sonido puede aparecer un dispositivo llamado **Data Source Item 0**. Es el dispositivo virtual `AudioCap Hi-Res` mostrando un nombre interno en lugar de su nombre visible, y es completamente normal.
+
+- **No lo selecciones como dispositivo de salida.** Deja elegidos tus altavoces o auriculares habituales.
+- **Cómo funciona el modo Hi-Res:** AudioCap gestiona el dispositivo virtual de forma automática. Con el **Modo Hi-Res** activado en **AudioCap > Ajustes**, al pulsar **Start** cambia la salida a `AudioCap Hi-Res` (usando la frecuencia de muestreo real de la pista en Música, o la de **Frecuencia para otras apps** si la pista no la indica, hasta 192 kHz), graba a esa frecuencia completa y reproduce una copia remuestreada por tus altavoces o auriculares reales. Al pulsar **Stop**, restaura automáticamente tu salida anterior.
+
 ## Recoger registros
 
 ```

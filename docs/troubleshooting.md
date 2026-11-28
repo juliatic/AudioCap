@@ -55,6 +55,13 @@ Ad-hoc builds (the default `./start.sh` build without a Team ID) get a new signa
 
 A process tap records at the rate the source app plays at, which is set by your output device. Bluetooth headphones and most displays run at 48 kHz, so a 96 kHz track arrives already resampled. See "Recording quality" in the [README](../README.md#recording-quality).
 
+## "Data Source Item 0" in the Sound menu
+
+After installing the Hi-Res driver, macOS's Sound menu or System Settings → Sound may list a device named **Data Source Item 0**. That is the `AudioCap Hi-Res` virtual device showing an internal name instead of its display name, and it is normal.
+
+- **Do not select it as your output device.** Leave your normal speakers or headphones selected as usual.
+- **How Hi-Res mode works:** AudioCap manages the virtual device automatically. When Hi-Res mode is on in **AudioCap > Settings** and you click **Start**, AudioCap switches output to `AudioCap Hi-Res` (using the current Music track's sample rate, or the **Rate for other apps** setting when the track rate is unknown, up to 192 kHz), captures at that full rate, and plays a resampled copy through your real speakers or headphones. When you click **Stop**, your previous output device is restored automatically.
+
 ## Collecting logs
 
 ```
