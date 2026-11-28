@@ -9,7 +9,7 @@
 /* Begin PBXBuildFile section */
 		A1C0FF012EB0000000000001 /* test.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FF022EB0000000000001 /* test.wav */; };
 		A1C0FF012EB0000000000002 /* test.flac in Resources */ = {isa = PBXBuildFile; fileRef = A1C0FF022EB0000000000002 /* test.flac */; };
-		B1C0FF0E2EB0000000000001 /* AudioCapHiRes.driver in Embed Hi-Res Driver */ = {isa = PBXBuildFile; fileRef = B1C0FF012EB0000000000001 /* AudioCapHiRes.driver */; };
+		B1C0FF0E2EB0000000000001 /* AudioCapHiRes.driver in Embed Hi-Res Driver */ = {isa = PBXBuildFile; fileRef = B1C0FF012EB0000000000001 /* AudioCapHiRes.driver */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -47,8 +47,8 @@
 		A1C0FF022EB0000000000001 /* test.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = test.wav; sourceTree = "<group>"; };
 		A1C0FF022EB0000000000002 /* test.flac */ = {isa = PBXFileReference; lastKnownFileType = file; path = test.flac; sourceTree = "<group>"; };
 		A1C0FF042EB0000000000001 /* AudioCapTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AudioCapTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		F47AD93E2BF5B61E005B75AC /* AudioCap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AudioCap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B1C0FF012EB0000000000001 /* AudioCapHiRes.driver */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AudioCapHiRes.driver; sourceTree = BUILT_PRODUCTS_DIR; };
+		F47AD93E2BF5B61E005B75AC /* AudioCap.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AudioCap.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -77,20 +77,20 @@
 			path = AudioCapTests;
 			sourceTree = "<group>";
 		};
-		F47AD9402BF5B61E005B75AC /* AudioCap */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				A1C0FF052EB0000000000001 /* Exceptions for "AudioCap" folder in "AudioCap" target */,
-			);
-			path = AudioCap;
-			sourceTree = "<group>";
-		};
 		B1C0FF022EB0000000000001 /* AudioCapHiRes */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				B1C0FF032EB0000000000001 /* Exceptions for "AudioCapHiRes" folder in "AudioCapHiRes" target */,
 			);
 			path = AudioCapHiRes;
+			sourceTree = "<group>";
+		};
+		F47AD9402BF5B61E005B75AC /* AudioCap */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A1C0FF052EB0000000000001 /* Exceptions for "AudioCap" folder in "AudioCap" target */,
+			);
+			path = AudioCap;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -103,14 +103,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F47AD93B2BF5B61E005B75AC /* Frameworks */ = {
+		B1C0FF052EB0000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B1C0FF052EB0000000000001 /* Frameworks */ = {
+		F47AD93B2BF5B61E005B75AC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -174,6 +174,26 @@
 			productReference = A1C0FF042EB0000000000001 /* AudioCapTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		B1C0FF072EB0000000000001 /* AudioCapHiRes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1C0FF082EB0000000000001 /* Build configuration list for PBXNativeTarget "AudioCapHiRes" */;
+			buildPhases = (
+				B1C0FF042EB0000000000001 /* Sources */,
+				B1C0FF052EB0000000000001 /* Frameworks */,
+				B1C0FF062EB0000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B1C0FF022EB0000000000001 /* AudioCapHiRes */,
+			);
+			name = AudioCapHiRes;
+			productName = AudioCapHiRes;
+			productReference = B1C0FF012EB0000000000001 /* AudioCapHiRes.driver */;
+			productType = "com.apple.product-type.bundle";
+		};
 		F47AD93D2BF5B61E005B75AC /* AudioCap */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = F47AD94D2BF5B61F005B75AC /* Build configuration list for PBXNativeTarget "AudioCap" */;
@@ -196,26 +216,6 @@
 			productReference = F47AD93E2BF5B61E005B75AC /* AudioCap.app */;
 			productType = "com.apple.product-type.application";
 		};
-		B1C0FF072EB0000000000001 /* AudioCapHiRes */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B1C0FF082EB0000000000001 /* Build configuration list for PBXNativeTarget "AudioCapHiRes" */;
-			buildPhases = (
-				B1C0FF042EB0000000000001 /* Sources */,
-				B1C0FF052EB0000000000001 /* Frameworks */,
-				B1C0FF062EB0000000000001 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				B1C0FF022EB0000000000001 /* AudioCapHiRes */,
-			);
-			name = AudioCapHiRes;
-			productName = AudioCapHiRes;
-			productReference = B1C0FF012EB0000000000001 /* AudioCapHiRes.driver */;
-			productType = "com.apple.product-type.bundle";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -224,7 +224,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1600;
-				LastUpgradeCheck = 2600;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					A1C0FF092EB0000000000001 = {
 						CreatedOnToolsVersion = 16.0;
@@ -270,14 +270,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F47AD93C2BF5B61E005B75AC /* Resources */ = {
+		B1C0FF062EB0000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B1C0FF062EB0000000000001 /* Resources */ = {
+		F47AD93C2BF5B61E005B75AC /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -294,14 +294,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		F47AD93A2BF5B61E005B75AC /* Sources */ = {
+		B1C0FF042EB0000000000001 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		B1C0FF042EB0000000000001 /* Sources */ = {
+		F47AD93A2BF5B61E005B75AC /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -328,6 +328,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(AUDIOCAP_BUNDLE_IDENTIFIER)Tests";
@@ -342,6 +343,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEAD_CODE_STRIPPING = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "$(AUDIOCAP_BUNDLE_IDENTIFIER)Tests";
@@ -352,6 +354,50 @@
 			};
 			name = Release;
 		};
+		B1C0FF092EB0000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AudioCapHiRes/Info.plist;
+				INSTALL_PATH = "/Library/Audio/Plug-Ins/HAL";
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
+				OTHER_LDFLAGS = (
+					"-framework",
+					CoreAudio,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.juliatic.AudioCap.HiResDriver;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = driver;
+			};
+			name = Debug;
+		};
+		B1C0FF0A2EB0000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = AudioCapHiRes/Info.plist;
+				INSTALL_PATH = "/Library/Audio/Plug-Ins/HAL";
+				MACOSX_DEPLOYMENT_TARGET = 14.4;
+				OTHER_LDFLAGS = (
+					"-framework",
+					CoreAudio,
+					"-framework",
+					CoreFoundation,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.juliatic.AudioCap.HiResDriver;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = driver;
+			};
+			name = Release;
+		};
 		F47AD94B2BF5B61F005B75AC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReferenceAnchor = F47AD9402BF5B61E005B75AC /* AudioCap */;
@@ -359,6 +405,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -388,6 +435,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -425,6 +473,7 @@
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
@@ -454,6 +503,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -483,6 +533,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = AudioCap/AudioCap.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"AudioCap/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -511,6 +562,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = AudioCap/AudioCap.entitlements;
 				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_ASSET_PATHS = "\"AudioCap/Preview Content\"";
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
@@ -531,48 +583,6 @@
 			};
 			name = Release;
 		};
-		B1C0FF092EB0000000000001 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = AudioCapHiRes/Info.plist;
-				INSTALL_PATH = /Library/Audio/Plug-Ins/HAL;
-				MACOSX_DEPLOYMENT_TARGET = 14.4;
-				OTHER_LDFLAGS = (
-					"-framework",
-					CoreAudio,
-					"-framework",
-					CoreFoundation,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.juliatic.AudioCap.HiResDriver;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				WRAPPER_EXTENSION = driver;
-			};
-			name = Debug;
-		};
-		B1C0FF0A2EB0000000000001 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COMBINE_HIDPI_IMAGES = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = AudioCapHiRes/Info.plist;
-				INSTALL_PATH = /Library/Audio/Plug-Ins/HAL;
-				MACOSX_DEPLOYMENT_TARGET = 14.4;
-				OTHER_LDFLAGS = (
-					"-framework",
-					CoreAudio,
-					"-framework",
-					CoreFoundation,
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = io.github.juliatic.AudioCap.HiResDriver;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				WRAPPER_EXTENSION = driver;
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -581,6 +591,15 @@
 			buildConfigurations = (
 				A1C0FF0E2EB0000000000001 /* Debug */,
 				A1C0FF0E2EB0000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1C0FF082EB0000000000001 /* Build configuration list for PBXNativeTarget "AudioCapHiRes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1C0FF092EB0000000000001 /* Debug */,
+				B1C0FF0A2EB0000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -599,15 +618,6 @@
 			buildConfigurations = (
 				F47AD94E2BF5B61F005B75AC /* Debug */,
 				F47AD94F2BF5B61F005B75AC /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		B1C0FF082EB0000000000001 /* Build configuration list for PBXNativeTarget "AudioCapHiRes" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				B1C0FF092EB0000000000001 /* Debug */,
-				B1C0FF0A2EB0000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
