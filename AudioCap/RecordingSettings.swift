@@ -54,6 +54,8 @@ final class RecordingSettings {
     private let kMinSilenceDuration = "AC_MinSilenceDurationSec"
     private let kOutputFormat = "AC_OutputFormat"
     private let kDefaultsInitializedV1 = "AC_DefaultsInitializedV1"
+    private let kAlbumName = "AC_AlbumName"
+    private let kNextTrackNumber = "AC_NextTrackNumber"
 
     /// Toggle: auto-split on silence.
     var autoSplitOnSilence: Bool {
@@ -75,6 +77,20 @@ final class RecordingSettings {
         didSet { UserDefaults.standard.set(outputFormat.rawValue, forKey: kOutputFormat) }
     }
 
+    /// Optional album tag applied to exported takes; when non-empty, each take also gets `nextTrackNumber`.
+    var albumName: String {
+        didSet { UserDefaults.standard.set(albumName, forKey: kAlbumName) }
+    }
+
+    /// Track number assigned to the next exported take when `albumName` is set.
+    var nextTrackNumber: Int {
+        didSet {
+            let clamped = max(1, min(999, nextTrackNumber))
+            if nextTrackNumber != clamped { nextTrackNumber = clamped }
+            UserDefaults.standard.set(clamped, forKey: kNextTrackNumber)
+        }
+    }
+
     private init() {
         let defaults = UserDefaults.standard
         self.autoSplitOnSilence = defaults.object(forKey: kAutoSplitEnabled) as? Bool ?? false
@@ -85,6 +101,9 @@ final class RecordingSettings {
         } else {
             self.outputFormat = .wav
         }
+        self.albumName = defaults.string(forKey: kAlbumName) ?? ""
+        let storedTrack = defaults.integer(forKey: kNextTrackNumber)
+        self.nextTrackNumber = storedTrack > 0 ? min(999, storedTrack) : 1
 
         // One-time baseline defaults reset for this version
         if defaults.bool(forKey: kDefaultsInitializedV1) == false {

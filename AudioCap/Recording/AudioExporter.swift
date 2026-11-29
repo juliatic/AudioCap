@@ -80,10 +80,11 @@ enum AudioExporter {
                        to destinationURL: URL,
                        format: RecordingSettings.OutputFormat,
                        expectedFrames: AVAudioFramePosition? = nil,
+                       tags: AudioTags? = nil,
                        chunkSize: AVAudioFrameCount = 32_768,
                        progress: ((Double) -> Void)? = nil) throws -> Result {
         do {
-            return try performExport(from: sourceURL, to: destinationURL, format: format, expectedFrames: expectedFrames, chunkSize: chunkSize, progress: progress)
+            return try performExport(from: sourceURL, to: destinationURL, format: format, expectedFrames: expectedFrames, tags: tags, chunkSize: chunkSize, progress: progress)
         } catch {
             if sourceURL.standardizedFileURL != destinationURL.standardizedFileURL {
                 try? FileManager.default.removeItem(at: destinationURL)
@@ -96,6 +97,7 @@ enum AudioExporter {
                                       to destinationURL: URL,
                                       format: RecordingSettings.OutputFormat,
                                       expectedFrames: AVAudioFramePosition?,
+                                      tags: AudioTags?,
                                       chunkSize: AVAudioFrameCount,
                                       progress: ((Double) -> Void)?) throws -> Result {
         let source = try AVAudioFile(forReading: sourceURL, commonFormat: .pcmFormatFloat32, interleaved: false)
@@ -128,6 +130,10 @@ enum AudioExporter {
             try resample(source, total: total, through: buffer, into: destination, progress: progress)
         }
         destination.close()
+
+        if let tags {
+            try AudioMetadataWriter.write(tags, to: destinationURL, format: format)
+        }
 
         let frames = try verifyDuration(of: destinationURL, expectedFrames: expected, captureSampleRate: processingFormat.sampleRate)
         progress?(1)

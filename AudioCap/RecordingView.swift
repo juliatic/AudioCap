@@ -100,6 +100,32 @@ struct RecordingView: View {
                     }
                 }
                 .disabled(isLocked)
+
+                HStack(spacing: 12) {
+                    LabeledContent("Album") {
+                        TextField("Optional album name", text: $settings.albumName)
+                            .labelsHidden()
+                            .frame(width: 200)
+                            .textFieldStyle(.roundedBorder)
+                            .font(AppStyle.body)
+                    }
+                    if !settings.albumName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        LabeledContent("Next track") {
+                            HStack(spacing: 6) {
+                                Stepper(value: $settings.nextTrackNumber, in: 1 ... 999) {
+                                    Text("\(settings.nextTrackNumber)")
+                                        .monospacedDigit()
+                                }
+                                if settings.nextTrackNumber > 1 {
+                                    Button(readable: "Reset") {
+                                        settings.nextTrackNumber = 1
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                .disabled(isLocked)
             }
 
             if let warning = recorder.silenceWarning {

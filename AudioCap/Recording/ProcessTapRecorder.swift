@@ -78,6 +78,7 @@ final class ProcessTapRecorder {
     @ObservationIgnored private var session: SessionSettings?
     @ObservationIgnored private var meterTimer: Timer?
     @ObservationIgnored private var silenceGuard = DigitalSilenceGuard(seconds: ProcessTapRecorder.digitalSilenceRecoverySeconds)
+    @ObservationIgnored private var autoStopGuard = AutoStopSilenceGuard()
     /// A non-zero sample arrived since `start()` (in any take or pipeline).
     @ObservationIgnored private var sessionHasSignal = false
     /// See `IdleTapRefresh`. Main thread only.
@@ -142,6 +143,9 @@ final class ProcessTapRecorder {
         guard let tap else { throw String(localized: "The process tap is not available.") }
         lastError = nil
         silenceGuard.reset()
+        autoStopGuard = AutoStopSilenceGuard(enabled: autoRecordSettings.autoStopOnSilence,
+                                             maxSilenceSeconds: autoRecordSettings.autoStopSeconds,
+                                             thresholdDb: autoRecordSettings.configuration.thresholdDb)
         lastIdleTapRefresh = nil
         idleTapRefreshes = 0
         lastChopRebuild = nil
@@ -277,7 +281,10 @@ final class ProcessTapRecorder {
             upsert(take, event: .added(take))
         case .closed(let take):
             upsert(take, event: .updated(take))
-            if case .exporting = take.status { export(take) }
+            if case .exporting = take.status {
+                let tags = nextTagsIfAlbumSet()
+                export(take, tags: tags)
+            }
         case .discarded(let id):
             remove(id)
         case .amended(let id, let warning):
@@ -305,13 +312,22 @@ final class ProcessTapRecorder {
 
     // MARK: - Export (exportQueue)
 
-    private func export(_ take: RecordingTake) {
+    @MainActor
+    private func nextTagsIfAlbumSet() -> AudioTags? {
+        let album = settings.albumName.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !album.isEmpty else { return nil }
+        let track = settings.nextTrackNumber
+        settings.nextTrackNumber = track + 1
+        return AudioTags(album: album, trackNumber: track)
+    }
+
+    private func export(_ take: RecordingTake, tags: AudioTags? = nil) {
         exportQueue.async { [self] in
             var take = take
             var lastReported = -1.0
             do {
                 let result = try AudioExporter.export(from: take.captureURL, to: take.outputURL, format: take.outputFormat,
-                                                      expectedFrames: take.capturedFrames) { progress in
+                                                      expectedFrames: take.capturedFrames, tags: tags) { progress in
                     guard progress - lastReported >= 0.05 || progress == 1 else { return }
                     lastReported = progress
                     var update = take
@@ -368,6 +384,11 @@ final class ProcessTapRecorder {
         if autoRecordPhase != phase { autoRecordPhase = phase }
         let newLevel = pipeline.level
         if level != newLevel { level = newLevel }
+        if autoStopGuard.update(rmsDb: newLevel.rmsDb) {
+            logger.info("Stopping recording after \(self.autoStopGuard.maxSilenceSeconds, privacy: .public) s of silence")
+            stop()
+            return
+        }
         let frames = AVAudioFramePosition(pipeline.currentTakeFrames.load(ordering: .relaxed))
         if framesWritten != frames { framesWritten = frames }
         checkDigitalSilence(pipeline)
@@ -429,6 +450,7 @@ final class ProcessTapRecorder {
         framesWritten = 0
         autoRecordPhase = .idle
         silenceGuard.reset()
+        autoStopGuard.reset()
         silenceWarning = nil
     }
 
@@ -494,7 +516,7 @@ final class ProcessTapRecorder {
         let channels = writerFormat?.channelCount ?? 2
         lines.append("Export format: \(outputFormat.displayName), settings: \(Diagnostics.describe(settings: AudioExporter.fileSettings(for: outputFormat, sampleRate: rate, channelCount: channels)))")
         let auto = autoRecordSettings.configuration
-        lines.append("Recording mode: \(mode.rawValue), phase \(autoRecordPhase) (threshold \(auto.thresholdDb) dBFS RMS, close after \(auto.minSilence) s, pre-roll \(auto.preRoll) s, tail \(auto.tail) s)")
+        lines.append("Recording mode: \(mode.rawValue), phase \(autoRecordPhase) (threshold \(auto.thresholdDb) dBFS RMS, close after \(auto.minSilence) s, pre-roll \(auto.preRoll) s, tail \(auto.tail) s, auto-stop \(autoRecordSettings.autoStopOnSilence ? "\(Int(autoRecordSettings.autoStopSeconds)) s" : "off"))")
         lines.append("Auto-split (manual mode): \(settings.autoSplitOnSilence) (threshold \(settings.silenceThresholdDb) dB, min \(settings.minSilenceDuration) s)")
         lines.append("Last error: \(lastError ?? "none")")
         for take in takes.suffix(10) {

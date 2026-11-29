@@ -42,6 +42,22 @@ struct AutoRecordControls: View {
                         .warningTextStyle()
                 }
             }
+
+            Toggle(isOn: $settings.autoStopOnSilence) {
+                Text("Stop recording after silence")
+            }
+            .tint(.green)
+            .disabled(recorder.isRecording || recorder.isConverting)
+
+            if settings.autoStopOnSilence {
+                LabeledContent("Inactivity timeout") {
+                    Stepper(value: $settings.autoStopSeconds, in: AutoRecordSettings.autoStopSecondsRange, step: 1) {
+                        Text("\(Int(settings.autoStopSeconds)) s")
+                            .monospacedDigit()
+                    }
+                }
+                .disabled(recorder.isRecording || recorder.isConverting)
+            }
         }
     }
 
